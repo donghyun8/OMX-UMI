@@ -20,7 +20,7 @@
 프로젝트 constitution은 아직 템플릿 상태여서 적용 가능한 구체 원칙이 없다. 대신 저장소 지침을 gate로 적용한다.
 
 - 신규 dependency, broad storage permission, 업로드 동작 변경은 금지한다.
-- export 상태와 마지막 tree URI를 재시작 뒤 보존하려는 Room schema 변경은 **구현 전 사용자 승인 필요**다.
+- export 상태와 마지막 tree URI를 재시작 뒤 보존하려는 Room schema 변경은 **구현 전 추가 검토 필요**다.
 - Compose 상태는 상위 owner가 소유하고, 사용자 문자열은 `strings.xml`에 둔다.
 - unit test는 SAF·권한·파일 provider의 실기기 동작을 대체하지 않는다.
 

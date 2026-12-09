@@ -14,7 +14,7 @@ Jetson     ─ 정책 추론          ROS 밖 별도 파이썬 환경        ←
 OMX-F
 ```
 
-Jetson이 맡는 것은 GPU 전달 규약([`README_JETSON_HANDOFF.md`](../gpu_server/omx-umi-sim/README_JETSON_HANDOFF.md) 2절)이 정한 대로 **액션 해석, 관측 동기화, 재계획과 안전, 5DoF 투영과 IK**다.
+Jetson이 맡는 것은 GPU 전달 규약이 정한 대로 **액션 해석, 관측 동기화, 재계획과 안전, 5DoF 투영과 IK**다.
 
 Jetson이 **하지 않는 것**: 학습, 액션 의미 정의(GPU가 확정하고 Jetson은 해석만), 영상 전처리 정의(GPU 정의를 재현만), 궤적 보정(CPU 서버 몫).
 
@@ -28,9 +28,9 @@ GPU 쪽 규약을 그대로 따른다. 해석은 [`omx_task_control/action_forma
 | 위치·회전 | 마지막 관측의 TCP 자세 T0 기준 상대값, T0 프레임에서 표현. 회전 6D는 첫 두 **행**. 복원 `T_abs = T0 @ T_rel` |
 | 그리퍼 | 절대 폭 [m] |
 | 시간 | step k = t0 + k × 0.1 s. `action[0]`은 t0의 자세(정렬 기준). 도착 시점에 지난 앞부분은 버린다 |
-| 재계획 | 7스텝(0.7 s)마다. GPU 쪽 젯슨 추론 지연 측정 기준([보고서](../gpu_server/omx-umi-sim/REPORT_JETSON_INFERENCE_BRINGUP.md) Part 5) |
+| 재계획 | 7스텝(0.7 s)마다. GPU 쪽 젯슨 추론 지연 측정 기준 |
 
-GPU 시뮬레이터는 ROS 2 Jazzy지만 Jetson은 Humble이다. 두 쪽은 ROS 메시지가 아니라 번들과 숫자 규약으로만 이어져서 배포판이 경계를 넘지 않는다([설계 문서](docs/design/architecture_draft.md) 12절).
+GPU 시뮬레이터는 ROS 2 Jazzy지만 Jetson은 Humble이다. 두 쪽은 ROS 메시지가 아니라 번들과 숫자 규약으로만 이어져서 배포판이 경계를 넘지 않는다.
 
 ## 구성
 
@@ -39,8 +39,6 @@ GPU 시뮬레이터는 ROS 2 Jazzy지만 Jetson은 Humble이다. 두 쪽은 ROS 
 | [`omx_control/`](omx_control/) | 제어 스택 본체 8개 패키지: msgs, description(URDF), driver(C++), task_control(규약 해석·실행기·IK), perception, policy(더미), supervisor(mode_manager), bringup. 빌드·실행은 [`omx_control/README.md`](omx_control/README.md) |
 | [`omx_teach/`](omx_teach/) | 직접 교시 기록 & 재현 (teach_node, CLI) |
 | [`omx_deploy/`](omx_deploy/) | 젯슨용 Docker 구성 (Dockerfile, compose, `omx.sh`) |
-| [`docs/design/`](docs/design/) | [`architecture_draft.md`](docs/design/architecture_draft.md) 설계와 논의 기록(v0 → v1, 구현 상태, 팀 저장소 통합), 설계 그래프 |
-| [`docs/jetson_runbook.md`](docs/jetson_runbook.md) | 젯슨 실물 실행 절차 (Docker 격리, 드라이버 검증, 처짐 보정 식별, 정책 연결, 문제 대응) |
 
 문서의 `<jetson-ip>`, `<user>`, `<pc>`, `<jetson>`은 각자 환경의 젯슨 IP, 계정, 호스트 이름으로 바꿔 쓴다.
 
@@ -72,11 +70,3 @@ ROBOTIS 스택 위에서 돌린 더미 파이프라인과 초기 학습 노트�
 **구현됐지만 실물 미검증**
 - 중력 모델 기반 처짐 보정(`goal_offset_rad` + `sag_compliance_rad_per_nm × τ`), 식별 도구 `fit_sag.py`
 - 규약에 맞춘 액션 해석과 재계획(9/28 변경분)
-
-## 다음 할 일
-
-1. GPU 전달 번들로 액션 해석 직접 비교: `OMX_HANDOFF_DIR=<jetson_handoff> python3 -m pytest omx_task_control/test` ([런북](docs/jetson_runbook.md) 10절)
-2. 실측으로 규약 값 채우기: 그리퍼 완전 개방 폭(`gripper_open_width_m`, 지금은 GPU 시뮬레이터 값), TCP 위치, 손목 카메라 장착 자세, 카메라·마운트 무게(`payload_mass_kg`)
-3. 정책 연결 노드: 추론 프로세스 ↔ `policy_node`. 이어서 카메라부터 관절 명령까지의 전체 지연 측정(GPU 보고서 Part 5의 다음 순서)
-4. 젯슨 루트 디스크 99 % → Docker 저장소와 워크스페이스를 NVMe로 이동 ([런북](docs/jetson_runbook.md) 11절)
-5. 처짐 보정 식별: 자세 5개 × 12초 유지 + `fit_sag.py` ([런북](docs/jetson_runbook.md) 7e절) → yaml 반영 → 교시 재현으로 높이 오차 확인

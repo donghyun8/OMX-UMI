@@ -3,8 +3,7 @@
 ## What this tree reproduces exactly
 
 - **Code.** The tree of commit `3c3d9aa` on the local branch `omx-gpu-baseline`: 177
-  commits on top of upstream UMI `d095ba9`, listed in
-  [docs/git/COMMITS.md](docs/git/COMMITS.md).
+  commits on top of upstream UMI `d095ba9`.
   - Every training run records the commit it ran from in its `run_provenance.json`:
     `63048c5` for ablations A/B, `ad87c92` / `987ebe4` for the definitive runs.
   - Every evaluation records its commit in its chain log.
@@ -16,7 +15,7 @@
   - `sim_umi/train_results/2026-09-27_fov/run_eval_dse.sh` (timing-controlled evaluation: G0 / G1 / G2 / A);
   - `sim_umi/train_results/2026-09-28_aux_ablations/run_eval_dse_masks.sh` + `bringup.sh` (mask evaluator: G0 control / B).
 - **Results.** Every aggregate, table, gate marker, audit and journal is in the tree.
-  The raw rollout JSONs are in `release_assets/` (see [PACKAGE_CONTENTS.md](PACKAGE_CONTENTS.md)).
+  The raw rollout JSONs are in `release_assets/`.
 
 ## What is needed beyond this tree
 

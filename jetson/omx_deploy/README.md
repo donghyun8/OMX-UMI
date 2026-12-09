@@ -27,7 +27,7 @@ docker --version && docker compose version
 
 ## 전송 (WSL, 팀 저장소 루트에서)
 
-DynamixelSDK(humble 브랜치)는 저장소에 없어서 따로 받아 둔다. 절차는 [런북](../docs/jetson_runbook.md) 2절.
+DynamixelSDK(humble 브랜치)는 저장소에 없어서 따로 받아 둔다.
 
 ```bash
 ssh <user>@<jetson-ip> "mkdir -p ~/omx_ws/src"
@@ -46,7 +46,7 @@ cd ~/omx_ws && chmod +x omx.sh
 ./omx.sh shell         # ROS 환경이 잡힌 셸. 터미널마다 하나씩
 ```
 
-컨테이너 셸 안에서는 [런북](../docs/jetson_runbook.md) 5절 이후의 `ros2 ...` 명령을 그대로 쓴다.
+컨테이너 셸 안에서는 `ros2 ...` 명령을 그대로 쓴다.
 
 ```bash
 ros2 launch omx_driver driver.launch.py port:=/dev/ttyACM0
@@ -62,5 +62,5 @@ ros2 launch omx_teach teach.launch.py
 - **권한**: 호스트에서 `/dev/ttyACM0`이 `root:dialout 0660`이면 컨테이너 사용자가 `dialout`이라 그대로 읽고 쓸 수 있다. 다르면 호스트에서 udev 규칙(MODE 0666) 적용.
 - **소스 수정**: 호스트의 `~/omx_ws/src`를 고치면 컨테이너에 바로 보인다. Python·launch·yaml은 재빌드 없이, C++는 `./omx.sh build omx_driver`.
 - **기록 파일**: `~/omx_recordings`(호스트) = `/home/omx/omx_recordings`(컨테이너).
-- **노트북에서 토픽 보기**: `network_mode: host`라 호스트와 같은 조건. [런북](../docs/jetson_runbook.md) 9절.
-- **학습된 정책**: 추론은 ROS 컨테이너 밖 별도 파이썬 환경에서 돌린다(GPU 쪽이 젯슨에서 검증한 방식). 절차는 [런북](../docs/jetson_runbook.md) 10절. `docker-compose.yml`의 `policy` 서비스 주석은 초기 안이며 검증하지 않았다.
+- **노트북에서 토픽 보기**: `network_mode: host`라 호스트와 같은 조건.
+- **학습된 정책**: 추론은 ROS 컨테이너 밖 별도 파이썬 환경에서 돌린다(GPU 쪽이 젯슨에서 검증한 방식). `docker-compose.yml`의 `policy` 서비스 주석은 초기 안이며 검증하지 않았다.

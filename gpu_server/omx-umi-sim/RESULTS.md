@@ -20,8 +20,7 @@ ros2_control -> MuJoCo):
 | lift | ball 24.8 -> 137 mm |
 | place | ball ends inside the bin |
 
-Source: [sim_umi/PROJECT_STATUS.md](sim_umi/PROJECT_STATUS.md). Video:
-`sim_umi/outputs/pick_place_h264.mp4`.
+Video: `sim_umi/outputs/pick_place_h264.mp4`.
 
 ## 2. Definitive experiment: clean vs clean + corrective (v2) data (2026-09-27)
 

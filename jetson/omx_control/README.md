@@ -2,7 +2,6 @@
 
 Policy 출력(EE action chunk) → 5-DOF IK → Dynamixel 드라이버까지를 자체 구성한 ROS 2 패키지 모음.
 ROBOTIS 스택에서는 DynamixelSDK, 모터 설정값, URDF 기하만 가져왔다.
-설계 메모: [`docs/design/architecture_draft.md`](../docs/design/architecture_draft.md), 젯슨 실행 절차: [`docs/jetson_runbook.md`](../docs/jetson_runbook.md).
 
 ```
 omx_msgs          EEState, EEActionChunk, EETarget, ModeState
@@ -26,14 +25,14 @@ omx_bringup       mock.launch.py, robot.launch.py, joint_limits.yaml, graph_dump
                                  └─/joint_states─> robot_state_publisher(/tf), ee_state_node, ik_node
 ```
 
-* action chunk: GPU 전달 규약([`README_JETSON_HANDOFF.md`](../../gpu_server/omx-umi-sim/README_JETSON_HANDOFF.md) 3~4절)을 따른다. H = 16, 0.1 s 간격, 마지막 관측 시각 t0의 TCP 자세 T0 기준 **상대** 자세(회전 6D는 첫 두 행), 그리퍼는 **절대** 폭 [m]. step k는 t0 + k·dt에 해당하고 `action[0]`은 t0의 자세다. 해석은 `omx_task_control/action_format.py` 한 곳에 있다.
+* action chunk: GPU 전달 규약을 따른다. H = 16, 0.1 s 간격, 마지막 관측 시각 t0의 TCP 자세 T0 기준 **상대** 자세(회전 6D는 첫 두 행), 그리퍼는 **절대** 폭 [m]. step k는 t0 + k·dt에 해당하고 `action[0]`은 t0의 자세다. 해석은 `omx_task_control/action_format.py` 한 곳에 있다.
 * 명령 경로의 안전: mode_manager만 `/joint_command`를 낸다. 침묵 = hold(드라이버 timeout). 드라이버는 리밋 클램프와 속도 램프를 추가로 건다.
 
 ## 빌드
 
 ```bash
 # 워크스페이스 예: ~/omx_ws/src/ 에 jetson/omx_control, jetson/omx_teach 심볼릭 링크
-#                  + thirdparty/DynamixelSDK (humble 브랜치, 런북 2절)
+#                  + thirdparty/DynamixelSDK (humble 브랜치)
 cd ~/omx_ws
 source /opt/ros/humble/setup.bash
 colcon build --symlink-install

@@ -64,10 +64,7 @@ Do not put the key in `~/.bashrc`: that file is world-readable by default.
 
 ---
 
-> Latest real-data run: [`REPORT_STAGE_A_INTEGRATION.md`](REPORT_STAGE_A_INTEGRATION.md)
-> — 5 sessions / 7 segments / 431 frames, Stage A integration only.
-> Jetson runtime contract and reference bundle:
-> [`README_JETSON_HANDOFF.md`](README_JETSON_HANDOFF.md).
+> Latest real-data run: 5 sessions / 7 segments / 431 frames, Stage A integration only.
 
 ## 2. Quick start
 
@@ -116,10 +113,7 @@ Synthetic builds are stamped `dataset_synthetic=true` in the W&B run config and
 
 ## 3. CPU -> GPU sync
 
-> Full write-up of this layer, including the CPU-side action items:
-> [`README_CPU_GPU_SYNC.md`](README_CPU_GPU_SYNC.md). Who owns what across the
-> CPU/GPU boundary, the `frames.csv` schema and the current work-item status:
-> [`README_HANDOFF_CONTRACT.md`](README_HANDOFF_CONTRACT.md).
+> Full write-up of this layer: [`README_CPU_GPU_SYNC.md`](README_CPU_GPU_SYNC.md).
 
 The GPU **pulls**; the CPU never pushes and never needs to know this server
 exists. No new API, no S3, no queue — `rsync` over SSH, as the CPU-side design
@@ -511,11 +505,10 @@ gripper = action[b, :, 9]                            # metres
 every run (`decoder self-check`, agreement ~1e-8 m / 1e-8 rad), independently of
 how well the model is trained.
 
-> The full contract as consumed by the Jetson runtime — including the base-frame
-> position convention, the rot6d row layout, the action time offset, and three
-> behaviours that are only visible in the code (no mean/std normalisation, the
-> policy randomising its own input at inference, and the lossy JpegXl training
-> storage) — is in [`README_JETSON_HANDOFF.md`](README_JETSON_HANDOFF.md).
+> The Jetson runtime consumes this contract, including the base-frame position
+> convention, the rot6d row layout, the action time offset, and three behaviours
+> that are only visible in the code: no mean/std normalisation, the policy
+> randomising its own input at inference, and the lossy JpegXl training storage.
 
 **The policy always returns all 16 steps.** `n_action_steps: 8` exists in the
 config but is *not* applied on the `DiffusionUnetTimmPolicy.predict_action()`

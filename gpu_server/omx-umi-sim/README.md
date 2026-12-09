@@ -13,12 +13,9 @@ repository covers the whole chain:
 - a closed-loop evaluator whose timing is controlled in simulated time;
 - the ablations run on top of the baseline.
 
-The upstream UMI README is kept at [docs/upstream/UMI_README.md](docs/upstream/UMI_README.md).
-
 > This tree is a snapshot of the local branch `omx-gpu-baseline` at commit
-> `3c3d9aa`, plus the result files and external sources listed in
-> [PACKAGE_CONTENTS.md](PACKAGE_CONTENTS.md). Datasets and checkpoints are not
-> included: they are listed with sha256 in [manifests/](manifests/).
+> `3c3d9aa`, plus the result files and external sources. Datasets and checkpoints
+> are not included: they are listed with sha256 in [manifests/](manifests/).
 
 ## What is where
 
@@ -33,11 +30,10 @@ The upstream UMI README is kept at [docs/upstream/UMI_README.md](docs/upstream/U
 | `sim_umi/eval_results/<date>_<exp>/` | Closed-loop evaluation outputs: aggregates, tables, videos, gate markers |
 | `diffusion_policy/` | UMI's Diffusion Policy with this project's changes. Four upstream files were modified: the training workspace, the base workspace, the timm obs encoder and `umi_dataset`. The added pieces are the OMX configs, the two ablation policies, the relation-FiLM encoder, the aux dataset and the twin probe |
 | `omx/` | GPU-server data pipeline for real recordings (`processed_v1` to UMI zarr), the CLI, and the rectangular ViT encoder |
-| `jetson_handoff/`, `README_JETSON_*.md`, `deliverables/jetson/` | Inference handoff to the Jetson robot controller |
+| `jetson_handoff/`, `deliverables/jetson/` | Inference handoff to the Jetson robot controller |
 | `external/mujoco_ros2_control/` | The patched `mujoco_ros2_control` camera plugin (source and diffs against upstream `58f465b`) with its build scripts |
 | `env/`, `colab/` | Install files: `requirements-train.txt`, `environment-train.yml`, `environment-sim-ros.yml`; the Colab setup script and notebook; pip freeze / package lists of both host envs; `HOST.txt` |
 | `manifests/` | sha256 and size of every dataset file and every checkpoint that is not shipped |
-| `docs/` | [INDEX.md](docs/INDEX.md) (every document), [git/COMMITS.md](docs/git/COMMITS.md) (the 177 local commits) |
 
 ## Start here
 
@@ -46,7 +42,6 @@ The upstream UMI README is kept at [docs/upstream/UMI_README.md](docs/upstream/U
 - [ENVIRONMENT.md](ENVIRONMENT.md): step-by-step environment setup (training env verified from scratch; simulator / ROS 2 and Google Colab as a guide).
 - [REPRODUCIBILITY.md](REPRODUCIBILITY.md): what reproduces from this tree, what is needed beyond it, and how.
 - [MEDIA.md](MEDIA.md): videos and figures.
-- [docs/INDEX.md](docs/INDEX.md): journals, design documents and reports, in order.
 
 ## Results in one paragraph
 

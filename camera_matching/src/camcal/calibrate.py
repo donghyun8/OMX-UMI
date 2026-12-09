@@ -4,7 +4,7 @@ Zhang 방법은 K, D 와 **사진마다의 R, t 를 동시에 푸는** 최적화
 하는 방해 변수이며 목적이 아니다 - 그래서 여기서 나오는 rvecs, tvecs 는 잔차를
 계산하는 데만 쓰고 결과 JSON 에 저장하지 않는다.
 
-RMS 하나로 판단하지 않기 위해 네 가지를 같이 낸다 (CLAUDE.md 6절).
+RMS 하나로 판단하지 않기 위해 네 가지를 같이 낸다.
     1. 공간 분포     report.spatial_error_grid
     2. 잔차 방향성   report.residual_radiality
     3. 파라미터 안정성 stability()  (여기)

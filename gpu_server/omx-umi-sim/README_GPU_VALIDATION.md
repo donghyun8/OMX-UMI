@@ -3,10 +3,8 @@
 CPU processed_v1 이 GPU 로 넘어온 뒤의 검증 계층.
 GPU 는 **복구자가 아니라 마지막 gate** 다.
 
-관련 문서: **[`README_HANDOFF_CONTRACT.md`](README_HANDOFF_CONTRACT.md)** (책임 분리 · 스키마) ·
-[`README_CPU_GPU_SYNC.md`](README_CPU_GPU_SYNC.md) (전송 계층) ·
-[`README_GPU_WORKFLOW.md`](README_GPU_WORKFLOW.md) (학습 파이프라인 전체) ·
-[`REPORT_STAGE_A_INTEGRATION.md`](REPORT_STAGE_A_INTEGRATION.md) (실데이터 실행 결과)
+관련 문서: [`README_CPU_GPU_SYNC.md`](README_CPU_GPU_SYNC.md) (전송 계층) ·
+[`README_GPU_WORKFLOW.md`](README_GPU_WORKFLOW.md) (학습 파이프라인 전체)
 
 ---
 
