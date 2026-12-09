@@ -88,7 +88,7 @@ def test_project_board_yaml_loads() -> None:
 def test_project_board_square_is_confirmed() -> None:
     """square_mm_measured 가 false 면 촬영 도구가 시작하지 않는다 (종료 코드 2).
 
-    2026-09-18 사용자가 25.0 mm 를 보장해 true 로 두었다. 보드를 바꾸면
+    한 칸 크기를 25.0 mm로 실측해 true로 두었다. 보드를 바꾸면
     다시 재고 false 로 되돌린다.
     """
     board = BoardSpec.from_yaml(PROJECT_BOARD_YAML)

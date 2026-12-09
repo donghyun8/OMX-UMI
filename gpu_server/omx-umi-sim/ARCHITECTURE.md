@@ -41,7 +41,7 @@ flowchart TB
 ```
 
 - **Wrist camera.** Position, pitch and fovy were matched to recordings from the real
-  collector (`sim_umi/reference/`, `sim_umi/PROJECT_STATUS.md`).
+  collector (`sim_umi/reference/`).
 - **Magenta fingertip patches.** They exist only so the gripper width can be read from
   the image (`gripper_vision.py`). They are painted out before the policy sees the
   frame.

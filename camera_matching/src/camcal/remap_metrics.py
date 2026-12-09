@@ -5,8 +5,7 @@ README "미정 결정" 표의 두 설계를 각각 매핑으로 만들고, 세 �
     설계 ② LUAZ 원본 = target   K_target = K_luaz,        D_target = D_luaz
     설계 ③ 가상 카메라 = target  K_target = K_luaz 유도값,  D_target = 0
 
-    (CLAUDE.md 5절의 A/B 와 대응: A = ③, B = ②. 문서마다 이름이 달라 혼동이
-     생기므로 여기서는 README 의 번호만 쓴다.)
+
 
 세 지표 (README 판정 절차 2번)
     FOV overlap        containment()

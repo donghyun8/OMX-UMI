@@ -1,7 +1,7 @@
 """RMS 하나로 판단하지 않기 위한 분석과 리포트 렌더링.
 
 RMS 가 낮다는 것은 "이 데이터에 잘 맞췄다"는 뜻일 뿐이다. 다음 네 가지가 같이
-나와야 그 K, D 를 믿을지 판단할 수 있다 (CLAUDE.md 6절).
+나와야 그 K, D 를 믿을지 판단할 수 있다.
 
     1. 공간 분포     오차가 화면 한쪽에 몰려 있나            spatial_error_grid
     2. 잔차 방향성   잔차가 방사 방향으로 쏠려 있나          residual_radiality
@@ -194,7 +194,7 @@ def sanity_check(
 
 
 def rms_band(rms: float) -> str:
-    """RMS 를 말로 옮긴다 (CLAUDE.md 6절의 구간)."""
+    """RMS 를 말로 옮긴다."""
     if rms < RMS_GOOD_PX:
         return "정상"
     if rms < RMS_SUSPECT_PX:

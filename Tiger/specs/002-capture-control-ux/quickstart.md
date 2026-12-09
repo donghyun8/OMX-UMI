@@ -60,14 +60,14 @@
 - 구현: `CaptureScreen`의 `controlPolicy`를 제어 아이콘·종료 확인·BackHandler·X와 실제 콜백에서 함께 사용한다. 시작/일시 정지 저장은 `controlBusy`, 확정은 `finalizing`으로 동기적으로 잠그며 완료·실패 시 해제한다. 첫 preview frame과 메타데이터를 시작 조건으로 사용한다. 툴팁·Snackbar·확정 진행 표시를 리소스 문자열로 제공한다.
 - 자동 검사: `.\gradlew.bat ktlintCheck testDebugUnitTest lintDebug assembleDebug connectedDebugAndroidTest --no-daemon` 성공. 단위 검사 52개, `SM-G973N`(Android 12)의 connected 검사 14개가 실패·건너뜀 없이 통과했다. Lint 오류 0건, 경고 62건. 신규 `CaptureControlStateTest` 4개 및 `CaptureControlStateScreenTest` 5개를 포함한다.
 - 로컬 산출물: `app/build/test-results/testDebugUnitTest/`, `app/build/outputs/androidTest-results/connected/debug/`, `app/build/reports/lint-results-debug.html` (모두 커밋 제외).
-- 범위 변경(2026-09-11): 사용자 지시에 따라 개발용 앱에서 TalkBack 실사용 검증을 제외했다. T025는 기존 자동 검사 성공 근거로 완료 처리했다. TalkBack을 검증했다고 보고하는 것은 아니다. 실제 카메라·센서 수집과 확정 중 백그라운드 전환·서버 재전송은 T035에서 별도로 검증한다.
+- 범위 변경(2026-09-11): 개발용 앱에서 TalkBack 실사용 검증을 제외했다. T025는 기존 자동 검사 성공 근거로 완료 처리했다. TalkBack을 검증했다고 보고하는 것은 아니다. 실제 카메라·센서 수집과 확정 중 백그라운드 전환·서버 재전송은 T035에서 별도로 검증한다.
 
 ## Phase 7 부분 실제 기기 검증
 
 - 2026-09-11, `SM-G973N`(Android 12, page size 4096): `./gradlew.bat connectedDebugAndroidTest --no-daemon --offline`가 14개 테스트를 실패·건너뜀 없이 통과했다. 목록·수집 제어·종료 확인·내보내기 UI(이후 제거)의 Compose semantics와 migration 경로를 확인했다.
 - 내부 개발용 앱 범위에서는 `SM-G973N`을 기준 기기로 사용하며, 16KB 페이지 기기 검증은 요구하지 않는다(2026-09-11 사용자 결정). 실제 camera/AR 프리뷰, ingestion server 자동 업로드·취소·백그라운드 중단·재전송, legacy 외부 bundle 제외의 수동 확인은 T035에 남아 있다.
 - 2026-09-14, `SM-G973N`(Android 12, page size 4096): Task `T035`/Object `upload`을 입력해 라이브 카메라 프리뷰에서 실제 수집을 시작·종료했다. 종료 확인 뒤 `업로드 중` 비결정적 진행 표시와 “이 화면을 나가면 전송이 중단됩니다.” 경고를 확인했다. 앱을 강제 종료·재시작한 뒤 해당 Session Detail이 `업로드 완료`로 표시되는 것을 확인했다. 이 업로드는 짧은 시간 안에 완료돼 취소 확인·업로드 중 백그라운드 중단·실패 후 재전송은 재현하지 못했다. legacy 외부 bundle 수동 제외도 미검증이다.
-- 완료 범위 결정(2026-09-14): 사용자 지시에 따라 이번 내부 개발용 완료 판정은 위 실제 프리뷰·수집 제어·자동 업로드 확인으로 한정한다. 취소·업로드 중 백그라운드 중단·실패 재전송·legacy 외부 bundle 수동 검증은 통과로 보고하지 않고 후속 실제 기기 검증으로 보류한다. 해당 동작의 자동 테스트 근거는 `tasks.md`의 T004·T009·T027·T031을 따른다.
+- 완료 범위 결정(2026-09-14): 이번 내부 개발용 완료 판정은 위 실제 프리뷰·수집 제어·자동 업로드 확인으로 한정한다. 취소·업로드 중 백그라운드 중단·실패 재전송·legacy 외부 bundle 수동 검증은 통과로 보고하지 않고 후속 실제 기기 검증으로 보류한다. 해당 동작의 자동 테스트 근거는 `tasks.md`의 T004·T009·T027·T031을 따른다.
 
 ## 표면·잉크 실제 기기 검증 (2026-09-22)
 

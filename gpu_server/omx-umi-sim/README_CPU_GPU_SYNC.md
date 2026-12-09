@@ -2,10 +2,8 @@
 
 EC2 CPU 서버의 `/srv/processed/v1` 을 GPU 서버로 가져오는 계층의 구현 문서.
 
-* **책임 분리 / 스키마 / 작업 현황: [`README_HANDOFF_CONTRACT.md`](README_HANDOFF_CONTRACT.md)**
 * 검증 게이트 (무엇이 왜 FAIL 하는가): [`README_GPU_VALIDATION.md`](README_GPU_VALIDATION.md)
 * 학습 파이프라인 전체: [`README_GPU_WORKFLOW.md`](README_GPU_WORKFLOW.md)
-* 실데이터 통합 실행 결과: [`REPORT_STAGE_A_INTEGRATION.md`](REPORT_STAGE_A_INTEGRATION.md)
 
 ---
 
