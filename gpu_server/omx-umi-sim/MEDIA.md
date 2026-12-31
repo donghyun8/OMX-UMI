@@ -1,6 +1,6 @@
 # Media
 
-37 videos and 183 figures, grouped by folder. Paths are relative to the repository root.
+32 videos and 182 figures, grouped by folder. Paths are relative to the repository root.
 
 ## Videos
 
@@ -56,17 +56,6 @@
 - [episode_0000_h264.mp4](sim_umi/outputs/review/video/val/episode_0000_h264.mp4) (0.6 MB)
 - [episode_0001_h264.mp4](sim_umi/outputs/review/video/val/episode_0001_h264.mp4) (0.5 MB)
 - [episode_0002_h264.mp4](sim_umi/outputs/review/video/val/episode_0002_h264.mp4) (0.5 MB)
-
-### `sim_umi/reference/보조참고` — Owner's recordings of the real cell (environment reference)
-
-- [실제 환경, 하단부, 로봇 위치, 고각 참고.mp4](sim_umi/reference/%EB%B3%B4%EC%A1%B0%EC%B0%B8%EA%B3%A0/%EC%8B%A4%EC%A0%9C%20%ED%99%98%EA%B2%BD%2C%20%ED%95%98%EB%8B%A8%EB%B6%80%2C%20%EB%A1%9C%EB%B4%87%20%EC%9C%84%EC%B9%98%2C%20%EA%B3%A0%EA%B0%81%20%EC%B0%B8%EA%B3%A0.mp4) (6.8 MB)
-- [실제환경 상단부 참고.mp4](sim_umi/reference/%EB%B3%B4%EC%A1%B0%EC%B0%B8%EA%B3%A0/%EC%8B%A4%EC%A0%9C%ED%99%98%EA%B2%BD%20%EC%83%81%EB%8B%A8%EB%B6%80%20%EC%B0%B8%EA%B3%A0.mp4) (8.1 MB)
-- [왼쪽 참고 실제 환경.mp4](sim_umi/reference/%EB%B3%B4%EC%A1%B0%EC%B0%B8%EA%B3%A0/%EC%99%BC%EC%AA%BD%20%EC%B0%B8%EA%B3%A0%20%EC%8B%A4%EC%A0%9C%20%ED%99%98%EA%B2%BD.mp4) (1.9 MB)
-- [환경 참고 흐림.mp4](sim_umi/reference/%EB%B3%B4%EC%A1%B0%EC%B0%B8%EA%B3%A0/%ED%99%98%EA%B2%BD%20%EC%B0%B8%EA%B3%A0%20%ED%9D%90%EB%A6%BC.mp4) (6.1 MB)
-
-### `sim_umi/reference/진짜참고` — Owner's recording from the real collector (camera reference)
-
-- [진짜 참고영상.mp4](sim_umi/reference/%EC%A7%84%EC%A7%9C%EC%B0%B8%EA%B3%A0/%EC%A7%84%EC%A7%9C%20%EC%B0%B8%EA%B3%A0%EC%98%81%EC%83%81.mp4) (47.9 MB)
 
 ## Figures
 
@@ -227,10 +216,6 @@
 - [val_0002.png](sim_umi/outputs/review/val_0002.png)
 - [val_0003.png](sim_umi/outputs/review/val_0003.png)
 - ... and 1 more in the folder
-
-### `sim_umi/reference` (1)
-
-- [gripper.png](sim_umi/reference/gripper.png)
 
 ### `sim_umi/train_results/2026-09-27_aux_prep/validation` (21) — Prep validation: source-vs-zarr mapping sheets, oracle mask overlays with the 14x14 ViT grid (per phase), boundary zooms
 
